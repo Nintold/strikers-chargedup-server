@@ -1,0 +1,18 @@
+# Zusatz fuer IPv6, eingeschaltet durch COMPOSE_FILE in der Datei .env. Braucht Docker ab Version 27
+services:
+  strikers:
+    ports:
+      - "[::]:80:80"
+      - "[::]:28910:28910"
+      - "[::]:29900-29901:29900-29901"
+      - "[::]:29920:29920"
+      - "[::]:27900-27901:27900-27901/udp"
+      - "[::]:27910-27949:27910-27949/udp"
+  https:
+    ports:
+      - "[::]:443:443"
+
+networks:
+  default:
+    # so sieht der Server auch bei IPv6 die echten Adressen der Spieler
+    enable_ipv6: true

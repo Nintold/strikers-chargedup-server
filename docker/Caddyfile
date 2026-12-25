@@ -1,0 +1,17 @@
+# Anschluss 80 gehoert dem Spiel, deshalb laeuft auch die Pruefung fuer das Zertifikat ueber 443
+{
+	admin off
+	auto_https disable_redirects
+	servers {
+		protocols h1 h2
+	}
+}
+
+{$DOMAIN} {
+	tls {
+		issuer acme {
+			disable_http_challenge
+		}
+	}
+	reverse_proxy strikers:8080
+}

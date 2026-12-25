@@ -1,0 +1,63 @@
+# Einstellungen stehen in der Datei .env, hier muss nichts geaendert werden
+# fester Name: so findet Docker die Daten auch aus einem anderen Ordner wieder
+name: vps
+
+services:
+  strikers:
+    build: .
+    restart: unless-stopped
+    environment:
+      TZ: "${TZ:-Europe/Berlin}"
+      STRIKERS_WEB: "8080"
+      STRIKERS_DOMAIN: "${DOMAIN:-}"
+    ports:
+      # 0.0.0.0: nur IPv4, so sieht der Server die echten Adressen der Spieler
+      - "0.0.0.0:80:80"
+      - "0.0.0.0:28910:28910"
+      - "0.0.0.0:29900-29901:29900-29901"
+      - "0.0.0.0:29920:29920"
+      - "0.0.0.0:27900-27901:27900-27901/udp"
+      - "0.0.0.0:27910-27949:27910-27949/udp"
+      # Verwaltung durch einen Tunnel, von aussen nicht erreichbar
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - spieler:/data
+    # laeuft ohne Administratorrechte, darf aber Anschluss 80 benutzen
+    sysctls:
+      net.ipv4.ip_unprivileged_port_start: "0"
+    read_only: true
+    tmpfs: ["/tmp:size=32m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 512m
+    pids_limit: 1500
+    logging:
+      driver: json-file
+      options: { max-size: "5m", max-file: "2" }
+
+  # verschluesselt die Webseite. Startet nur mit COMPOSE_PROFILES=https in .env
+  https:
+    image: caddy:2
+    profiles: [https]
+    restart: unless-stopped
+    environment:
+      DOMAIN: "${DOMAIN:-}"
+    ports:
+      - "0.0.0.0:443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - zertifikate:/data
+    read_only: true
+    tmpfs: ["/tmp:size=16m,mode=1777", "/config:size=8m"]
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 128m
+    pids_limit: 200
+    logging:
+      driver: json-file
+      options: { max-size: "5m", max-file: "2" }
+
+volumes:
+  spieler:
+  zertifikate:

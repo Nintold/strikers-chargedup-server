@@ -1,0 +1,298 @@
+﻿Strikers Chargedup Server 1.0.0
+Eigener Server für Mario Strikers Charged Football mit dem Mod Strikers Chargedup 1.0.0
+================================================================================
+
+Damit spielen Wii und Dolphin direkt miteinander, ohne Wiimmfi.
+Nur eine Person startet den Server auf ihrem PC. Alle anderen geben im Spiel
+dessen Adresse ein.
+
+Dieses Paket ist für Windows 10 und 11 (64 Bit), am besten für das eigene Netz.
+Installiert werden muss nichts, alles steckt in der einen exe. Für einen
+gemieteten Server gibt es das Paket "Docker".
+
+
+SO GEHT ES IM EIGENEN NETZ
+--------------------------
+1. Strikers-Chargedup-Server.exe starten. Wenn Windows fragt, den Zugriff für
+   private Netzwerke erlauben. Das Fenster zeigt die Adresse des PCs, zum Beispiel
+   192.168.178.020. Das Fenster offen lassen, solange gespielt wird.
+
+2. Im Spiel online gehen, bis die Seite "Wähle ein Mii" erscheint. Unten
+   stehen Server und Lobby-Code. Ein Druck auf das Steuerkreuz öffnet die Seite für
+   den Server:
+     Oben            WIIMMFI oder EIGENER SERVER
+     ADRESSE         Zahlen (192.168.178.20) oder ein Name (spiel.example.de),
+                     ob im eigenen Netz oder im Internet ist gleich
+     LOBBY-CODE      vier Zeichen, leer = offener Bereich
+     Tasten          mit der Hand und A oder mit Steuerkreuz und A.
+                     Das Löschsymbol oder B nimmt das letzte Zeichen weg,
+                     gedrückt halten löscht weiter
+     Darunter        die letzten vier Server, ein Druck auf A genügt
+   FERTIG oder Plus (GameCube: START) schließt die Seite, bei leerem Feld auch B.
+   Alles bleibt gespeichert. Steht oben WIIMMFI, gibt es nichts einzugeben.
+   X öffnet Tastenbelegung und Paradetaste.
+
+3. Mii auswählen und anmelden. Danach entweder beide "PUNKTSPIEL" wählen oder
+   unter "FREIES SPIEL" jemanden einladen. In der "SPIELERLISTE" stehen von
+   selbst alle, die gerade in derselben Lobby sind. Spielercodes braucht hier
+   niemand.
+
+Server und Mod gehören zusammen: Dieser Server 1.0.0 passt zum Mod 1.0.0. Andere
+Versionen weist er ab, solange der Cheat-Schutz auf "Streng" steht (siehe unten).
+
+
+LOBBYS UND BALANCE
+------------------
+Im Browser http:// und die Adresse des Servers öffnen, auf dem PC mit dem
+Server geht auch http://localhost. Oben rechts "Anmelden" drücken. Das
+Admin-Passwort steht im Serverfenster und in der Datei Strikers-Passwort.txt
+neben dem Programm.
+
+Die Seite gibt es auf Deutsch, Englisch, Französisch, Spanisch und Italienisch.
+Sie nimmt die Sprache des Browsers, oben rechts kann jeder eine andere wählen.
+
+"Lobbys" zeigt alle Lobbys in Kurzform. Ein Klick auf den Namen öffnet die
+Lobby mit Turnierbaum oder Rangliste. Angemeldet stehen dort auch die Reiter
+"Turnier leiten", "Spieler" und "Regeln und Name".
+
+Auf der Seite kannst du Lobbys anlegen, ändern und löschen. Jede Lobby hat
+einen Code aus vier Zeichen, eine Zahl von Plätzen (0 = unbegrenzt), eine eigene
+Balance (wie im VS-Modus) und eine eigene Rangliste. Wer keinen Code eingibt,
+landet im offenen Bereich.
+"PUNKTSPIEL" sucht nur Gegner in derselben Lobby.
+
+Was Besucher der Seite sehen, stellst du für jede Lobby mit zwei Haken ein:
+  Code öffentlich        der Code steht für alle in der Übersicht. So
+                         findet jeder die Lobby mit den Regeln, die er sucht
+  Spieler und Turnier-   Spieler, laufende Matches mit Toren, Rangliste oder
+  baum öffentlich        Turnierbaum für alle. Ohne Haken sehen sie nur
+                         Admin und Moderatoren
+
+Außerdem für jede Lobby:
+  Spiele pro Begegnung   1 Spiel (kein Rückspiel) oder bis zu 3, 5, 7, 9 Spiele.
+                         Neue Lobbys beginnen mit 1 Spiel, bestehende behalten 3
+  Kapitän zuerst         wer zuerst wählen darf: wer weniger Punkte hat (wie im
+                         Original), wer mehr Punkte hat, oder der Zufall. Bei
+                         gleichen Punkten entscheidet immer der Zufall. Es zählen
+                         die Punkte in dieser Lobby
+  Rangliste neu alle     Tage bis zum Neubeginn, 0 = nie. Im Spiel steht die
+                         Restzeit unter "RESTSAISON"
+  Rangliste zurücksetzen unten bei "Regeln und Name", setzt alles sofort auf
+                         null. Die ersten drei der alten Runde bleiben auf der
+                         Übersicht stehen
+
+Rangliste im Spiel und auf der Seite sind dieselbe.
+Geänderte Balance, Zahl der Spiele und Kapitänsregel gelten für jeden ab der
+nächsten Anmeldung.
+In einem Match gelten für beide die Werte des Spielers, der es eröffnet hat.
+Beim FREIEN SPIEL wählt der Gastgeber die Zahl der Spiele selbst im Spiel.
+
+
+TURNIER
+-------
+Beim Anlegen oder Ändern einer Lobby "Turnier" statt "Rangliste" wählen und 4, 8,
+16, 32 oder 64 Teilnehmer einstellen. Im Spiel sieht jeder höchstens acht davon,
+nämlich seinen Teil des Baums, auf der Webseite steht der ganze. Wer beim Umstellen
+schon angemeldet ist, muss sich ab- und wieder anmelden.
+
+1. Alle melden sich mit dem Lobby-Code an und sehen nur den Turnierbaum mit
+   "BEREIT" und "ABMELDEN". BEREIT geht erst, wenn die Lobby voll ist, oder mit
+   der Einstellung für weniger Teilnehmer (siehe unten) ab drei Spielern.
+2. Sind alle bereit, lost der Server aus. Die Matches starten von selbst.
+3. Nach dem Match geht es von selbst zurück. Der Sieger rückt vor, der Verlierer
+   kann zusehen, wie der Baum wächst. Vor jeder weiteren Runde drücken beide
+   wieder BEREIT.
+
+WENIGER TEILNEHMER, FREILOSE
+Es müssen nicht genau 4, 8, 16, 32 oder 64 sein. Zwei Wege:
+  Einstellung der Lobby  das Turnier beginnt auch mit weniger Teilnehmern, sobald
+                         mindestens drei da und alle Anwesenden bereit sind
+  Von Hand               unter "Turnier leiten" der Knopf "Jetzt mit ... Spielern
+                         starten"
+Der Baum wird so klein wie möglich ausgelost. Wer keinen Gegner bekommt, hat ein
+Freilos und steht gleich in der nächsten Runde.
+
+Zeichen neben den Namen:  grün = bereit, orange = spielt, rot = nicht angemeldet
+
+Verliert jemand die Verbindung oder verlässt er die Lobby, gilt die Regel, die du
+für die Lobby eingestellt hast. Du musst dafür nicht am PC sitzen:
+  Wiederholen            das Match beginnt neu, sobald beide wieder BEREIT sind
+  Gegner kommt weiter    wer das Match verlässt, ist raus
+  Wer führt              kommt weiter. Zuerst zählen die gewonnenen Spiele der
+                         Begegnung, dann die Tore. Bei Gleichstand wird wiederholt
+Dazu die Wartezeit in Minuten: Wer bis dahin nicht wieder bereit ist, verliert.
+Mit 0 wartet der Server ohne Ende. Im Spiel steht die Restzeit unter dem Baum.
+Jederzeit kannst du unter "Turnier leiten" selbst entscheiden.
+
+Der Turnierbaum auf der Webseite zeigt die Tore der laufenden Matches und
+erneuert sich alle 5 Sekunden. Bei mehreren Spielen pro Begegnung stehen rechts
+die Siege, während eines Matches davor klein die Tore. Admin und Moderatoren
+sehen ihn immer, alle anderen nur mit dem Haken für den öffentlichen Turnierbaum.
+
+"Neues Turnier" unter "Turnier leiten" verwirft den Baum und beginnt von
+vorn. Während eines Turniers lassen sich Art, Teilnehmer und Zahl der Spiele
+nicht ändern.
+
+
+RUHMESHALLE
+-----------
+"Ruhmeshalle" zeigt für alle die beendeten Turniere mit ihren Turnierbäumen, die
+besten Spieler über alle Lobbys und die letzten Ergebnisse. Anders als die
+Ranglisten beginnt sie nie von vorn. Was in Lobbys ohne den Haken "Spieler und
+Turnierbaum öffentlich" gespielt wurde, sehen dort nur Admin und Moderatoren. Sie
+können auch einzelne Einträge entfernen.
+
+
+SPIELER RAUSWERFEN UND BANNEN
+-----------------------------
+Oben auf der Webseite "Spieler" öffnen, oder den Reiter "Spieler" einer Lobby.
+Neben jedem Spieler:
+  Rauswerfen             trennt ihn sofort, nach einer Minute darf er wiederkommen
+  Aus dieser Lobby       er kommt nur in diese Lobby nicht mehr
+  Vom ganzen Server      er kann sich gar nicht mehr anmelden
+Ein Bann gilt für den Spieler und seine Konsole, auch mit einem neuen Mii. "samt
+IP-Adresse" sperrt zusätzlich seinen Anschluss, aber damit auch alle anderen im
+selben Haushalt. Unter "Gebannt" lässt sich jeder Bann aufheben.
+
+
+ADMIN, MODERATOREN UND PROTOKOLL
+--------------------------------
+Unter "Einstellungen" kann der Admin:
+  Titel der Seite        steht oben auf jeder Seite und im Browser-Tab
+  Fußzeile               freier Text unten auf jeder Seite, bis 500 Zeichen, zum
+                         Beispiel Discord-Server oder Kontakt. Adressen mit
+                         https:// und E-Mail-Adressen werden zu Links
+  Eigene Seiten          bis zu 12 Einträge in der Navigation: eine Textseite,
+                         zum Beispiel mit Regeln, oder ein Link zu einer anderen
+                         Webseite. Textseiten verstehen Markdown (Überschriften,
+                         fett, kursiv, Listen, Tabellen, Links). HTML wird nicht
+                         ausgeführt, Bilder erscheinen als Link
+  Moderatoren            Namen eingeben, der Server erzeugt das Passwort und
+                         zeigt es genau einmal an. Geht es verloren, dort ein
+                         neues erzeugen. Wer entfernt wird, ist sofort abgemeldet
+  Admin-Passwort         ein neues erzeugen, das alte gilt sofort nicht mehr
+
+Moderatoren melden sich auf derselben Seite mit ihrem Passwort an. Sie dürfen
+Lobbys und Turniere anlegen, ändern und löschen, Matches entscheiden, Ranglisten
+zurücksetzen und Spieler rauswerfen, bannen und wieder freigeben. Cheat-Schutz
+ändern, Protokoll lesen und "Einstellungen" darf nur der Admin.
+
+Das "Protokoll" zeigt, wer wann was gemacht hat: Anmeldungen, geänderte Regeln
+mit altem und neuem Wert, Eingriffe ins Turnier, Rauswürfe und Banns. Es liegt
+als Strikers-Protokoll.txt neben dem Programm. Bei Anmeldungen steht auch die
+IP-Adresse darin.
+
+Erzeugte Passwörter haben 16 Zeichen aus großen und kleinen Buchstaben, Ziffern
+und Sonderzeichen. Nach 5 falschen Versuchen ist die Anmeldung für diese
+IP-Adresse 15 Minuten gesperrt.
+Ein altes, automatisch erzeugtes Passwort aus Buchstaben ersetzt der Server beim
+ersten Start selbst. Das neue steht dann im Fenster und in der Datei. Ein
+Passwort, das du selbst in die Datei geschrieben hast, bleibt.
+
+
+CHEAT-SCHUTZ
+------------
+Cheat-Codes (Ocarina, Gecko) sind online immer gesperrt. Wer sie an hat, kommt
+nicht herein. Wer sie später einschaltet, wird getrennt. Offline funktionieren
+sie zusammen mit dem Mod.
+
+Ein Mii gehört außerdem zu der Konsole, auf der es sich zuerst angemeldet hat.
+Mit einem kopierten oder nachgemachten Mii kommt von einer anderen Konsole
+niemand herein (Fehler 20127). Im eigenen Netz gilt das nicht. Hat jemand
+wirklich eine neue Konsole oder einen neuen PC, steht er unter "Aufgefallen" mit
+dem Knopf "Neue Konsole erlauben".
+
+Alles Weitere stellt der Admin unter "Cheat-Schutz" ein:
+  Streng (voreingestellt)  der Server lässt nur den unveränderten Mod 1.0.0
+                           herein. Siege zählen nur nach einem echten Match und
+                           nur, wenn der Spielstand dazu passt
+  Nur melden               auch veränderte Spiele dürfen mitspielen,
+                           Auffälliges steht unten auf der Seite
+  Aus                      keine weitere Prüfung
+
+Was das kann: Es hält gewöhnliche Cheat-Codes (Ocarina, Gecko) und veränderte
+Programmdateien ab. Zusätzlich vergleicht das Spiel selbst laufend beide Seiten
+und bricht ab, wenn sie nicht mehr übereinstimmen.
+Was es nicht kann: Wer genug Wissen hat, um den Mod selbst umzubauen, kann die
+Prüfung täuschen. Action-Replay-Codes in Dolphin, die nur Werte verändern,
+erkennt sie nicht. Sie fallen erst auf, wenn die beiden Spiele auseinanderlaufen.
+Auch Controller, die von selbst Knöpfe drücken, erkennt sie nicht. Dagegen hilft der Bann.
+Wird jemand zu Unrecht abgewiesen, steht er auf derselben Seite unter
+"Aufgefallen" und lässt sich dort freigeben.
+
+
+ÜBER DAS INTERNET
+-----------------
+Am sichersten mit einem gemieteten Server und dem Paket "Docker". Nur dort gibt es
+die verschlüsselte Webseite.
+
+Oder vom eigenen PC aus. Nur beim Gastgeber muss etwas eingestellt werden:
+im Router diese Anschlüsse auf den PC mit dem Server weiterleiten.
+
+     TCP   80, 28910, 29900, 29901, 29920
+     UDP   27900, 27901, 27910 bis 27949
+
+Freunde geben als ADRESSE die öffentliche IPv4-Adresse des Gastgebers ein oder
+einen Namen, der darauf zeigt, der Gastgeber selbst die Adresse aus dem
+Serverfenster. Hat der Internetanschluss keine eigene öffentliche IPv4-Adresse
+(oft "DS-Lite"), geht es über IPv6: Der Freund startet dann bei sich das kleine
+Programm aus dem Ordner "IPv6". Wie das zu zweit geht, steht dort.
+
+Der Server ist einfach gehalten: Mitspielen geht ohne Passwort, und nichts ist
+verschlüsselt, auch nicht die Passwörter der Webseite. Nimm für den Admin keines,
+das du sonst irgendwo benutzt.
+Weiterleitung und Server am besten nur einschalten, wenn gespielt wird, und
+die Adresse nur an Leute geben, denen man vertraut.
+
+
+WICHTIG, WENN DU AUCH BEI WIIMMFI SPIELEN WILLST
+------------------------------------------------
+Ein Mii merkt sich die Spielernummer des Servers, bei dem es zuerst war.
+Nimm für den eigenen Server am besten ein eigenes Mii. Ein Mii, das zuerst
+hier war, wird bei Wiimmfi vermutlich mit Fehler 60000 abgewiesen.
+
+
+WENN ETWAS NICHT KLAPPT
+-----------------------
+Im Spiel steht in Worten, was los ist.
+Fehler beim Anmelden (z. B. 67010)   einfach noch einmal versuchen
+Fehler 20100                         der Server antwortet nicht: Adresse prüfen,
+                                     läuft er, ist TCP 80 freigegeben? Manche Router
+                                     mit Jugendschutz-Filter sperren Aufrufe über die
+                                     reinen Zahlen. Abhilfe: den Namen
+                                     des Servers eingeben, nicht die Zahlen
+Fehler 20120                         die Anmeldung war zu alt, noch einmal versuchen
+Fehler 20121                         den Lobby-Code gibt es nicht
+Fehler 20122                         die Lobby ist voll, oder ihr Turnier läuft schon
+                                     ohne dich
+Fehler 20123                         der Mod ist älter als 1.0.0, oder UDP 27900 ist
+                                     nicht freigegeben
+Fehler 20124                         aus dieser Lobby geworfen oder gebannt
+Fehler 20125                         vom Server gebannt
+Fehler 20126                         Cheat-Codes sind an oder das Spiel ist verändert
+Fehler 20127                         das Mii gehört zu einer anderen Konsole
+Fehler 61020                         TCP 29900 ist nicht freigegeben
+Es kommt gar keine Verbindung        Adresse prüfen, Firewall-Freigabe prüfen
+"Anschluss 80 ist schon belegt"      ein anderes Programm (oft ein Webserver)
+                                     benutzt ihn, dieses vorher beenden
+
+Spieler, Freunde, Lobbys, Ranglisten, Ruhmeshalle und Moderatoren liegen in
+Strikers-Server.dat neben dem Programm, der vorige Stand in Strikers-Server.dat.bak.
+Werden beide gelöscht, fängt alles neu an. Beim Wechsel auf eine neue
+Version des Servers nur die exe austauschen, dann bleibt alles erhalten.
+
+Das Programm enthält .NET 10 von Microsoft, die Lizenz steht in LIZENZ-dotnet.txt.
+
+
+WER HAT ES GEMACHT? / WHO MADE IT?
+Idee, Leitung und Tests / idea, direction and testing:
+  Nintold, https://github.com/Nintold
+Programmcode und Anleitung geschrieben von / program code and manual written by:
+  Claude, die KI von / the AI by Anthropic, https://claude.com/claude-code
+
+LIZENZ / LICENSE
+MIT-Lizenz, siehe LICENSE.txt. Quellcode / source code:
+  https://github.com/Nintold/strikers-chargedup-server
+
+Inoffizielles Fanprojekt ohne Verbindung zu Nintendo oder Next Level Games.
+Unofficial fan project, not connected with Nintendo or Next Level Games.

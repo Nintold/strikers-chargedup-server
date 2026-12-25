@@ -1,0 +1,112 @@
+﻿Strikers Chargedup Server 1.0.0 auf einem VPS (Docker)
+======================================================
+Passt zum Mod Strikers Chargedup 1.0.0. Wie Lobbys, Turniere
+und Cheat-Schutz gehen, steht in LIESMICH-Bedienung.txt.
+Der Server ist ein Programm für .NET 10 und läuft auf dem offiziellen Image von
+Microsoft, auf gewöhnlichen Servern (amd64) und auf ARM (arm64).
+
+AUF EINE NEUE VERSION UMSTEIGEN
+Die Dateien Dockerfile und LIESMICH-VPS.txt und den Ordner "programm" in den bisherigen
+Ordner kopieren. Die eigene .env, compose.yaml und Caddyfile bleiben, wie sie sind.
+Dann dort:                       docker compose up -d --build
+Spieler, Lobbys, Passwörter und eigene Seiten bleiben erhalten.
+
+Braucht: Linux (am besten Debian) mit Docker und am besten eine eigene IPv4-Adresse.
+Nur mit IPv6 geht es auch, dann braucht aber jeder Spieler zu Hause das Programm
+Strikers-Bruecke, siehe unten IPV6. Am besten ein Standort in der Nähe
+der Spieler, denn das Match läuft über den Server. 1 GB Arbeitsspeicher genügt.
+
+OHNE DOMAIN AUSPROBIEREN
+Zum Testen reicht die IPv4-Adresse des VPS: nur die Schritte 0, 1, 4 und 5 machen und im
+Spiel die Zahlen als ADRESSE eingeben. Die Webseite steht dann unter
+http://IPV4-ADRESSE, anmelden geht nur durch den Tunnel (siehe WEBSEITE DES SERVERS),
+dort statt des Namens ebenfalls die Zahlen nehmen. Eine Domain lässt sich später
+eintragen, Spieler und Lobbys bleiben dabei erhalten.
+
+STARTEN
+0. Docker nach der Anleitung auf https://docs.docker.com/engine/install/debian
+   installieren.
+1. Diesen Ordner auf den VPS kopieren, samt der Datei .env (sie ist bei manchen
+   Programmen unsichtbar, weil ihr Name mit einem Punkt beginnt).
+2. Beim Anbieter der Domain einen A-Eintrag auf die IPv4-Adresse des VPS anlegen.
+   Einen AAAA-Eintrag nur, wenn auch IPv6 eingeschaltet ist (siehe unten). Der Name darf höchstens 31 Zeichen haben, nur Buchstaben,
+   Ziffern, - und .   Ein Proxy davor (zum Beispiel Cloudflare) geht nicht.
+3. Verschlüsselte Webseite: in .env den Namen bei DOMAIN eintragen und in dieser und
+   der nächsten Zeile das # am Anfang entfernen.
+4. Im Ordner starten:            docker compose up -d --build
+5. Diese Anschlüsse freigeben, falls der Anbieter eine Firewall hat:
+     TCP  80, 443, 28910, 29900, 29901, 29920
+     UDP  27900, 27901, 27910 bis 27949
+   80 und 443 müssen frei sein, eine andere Webseite kann dort nicht gleichzeitig
+   laufen. 443 wird nur für die verschlüsselte Webseite gebraucht.
+6. Im Spiel auf "Wähle ein Mii" das Steuerkreuz drücken, EIGENER SERVER wählen
+   und den Namen als ADRESSE eingeben. Den Namen nehmen, nicht die Zahlen: Manche
+   Router mit Jugendschutz-Filter sperren Aufrufe über die reinen Zahlen. Mit dem
+   Namen muss dort niemand etwas freigeben.
+
+WEBSEITE DES SERVERS
+- Mit eingetragener DOMAIN steht sie unter https://NAME-DES-SERVERS, ist
+  verschlüsselt und holt und erneuert ihr Zertifikat selbst. Wer http:// aufruft,
+  wird umgeleitet. Nur das Spiel selbst benutzt weiter den Anschluss 80.
+- Das Admin-Passwort wird beim ersten Start erzeugt und steht dieses eine Mal im Log:
+     docker compose logs strikers
+  Danach schreibt der Server es nicht mehr hinein, ein selbst gewähltes nie. Wer es
+  später noch einmal braucht:
+     docker compose exec strikers cat /data/Strikers-Passwort.txt
+  Das Log kann jeder lesen, der auf dem VPS Docker benutzen darf. Wer
+  es weitergibt, zum Beispiel für eine Fehlersuche, nimmt das Passwort vorher heraus.
+- Ohne DOMAIN zeigt http://NAME-DES-SERVERS nur, was öffentlich ist. Anmelden geht
+  dann nur durch einen Tunnel, auf dem eigenen PC starten:
+     ssh -L 8080:localhost:8080 BENUTZER@NAME-DES-SERVERS
+  und im Browser http://localhost:8080 aufrufen. So geht nie ein Passwort offen
+  durchs Netz. Der Tunnel geht auch mit DOMAIN, falls das Zertifikat klemmt.
+- Zertifikat klemmt? Nachsehen mit   docker compose logs https
+  Meist fehlt der A-Eintrag, es gibt einen AAAA-Eintrag ohne IPv6, oder 443 ist zu.
+- Moderatoren mit eigenem Passwort, Seitentitel, Fußzeile, eigene Seiten und ein neues Admin-Passwort
+  gibt es unter "Einstellungen". Alle Eingriffe stehen unter "Protokoll".
+
+IPV6
+Der Server kann IPv4 und IPv6 gleichzeitig. Das Spiel selbst kann nur IPv4: Mit einer
+IPv4-Adresse am VPS reicht jedem die Konsole. Ohne sie braucht jeder Haushalt die
+Strikers-Bruecke auf einem PC (Ordner "IPv6" im Paket "Windows"). Wer später auf IPv4 verzichten will,
+kann also beides eine Weile nebeneinander laufen lassen.
+1. Docker muss Version 27 oder neuer sein (docker version). Die von docker.com ist es.
+2. In .env bei COMPOSE_FILE das # am Anfang entfernen.
+3. Beim Anbieter der Domain einen AAAA-Eintrag auf die IPv6-Adresse des VPS anlegen.
+   Dieselben Anschlüsse wie oben auch für IPv6 freigeben.
+4. docker compose up -d --build
+Alle Grenzen und Banne gelten auch hier, und zwar je Haushalt (die ersten 64 Bit
+der Adresse).
+
+DEN VPS ABSICHERN
+Der Server läuft im Container ohne Administratorrechte, kann dort nur seinen eigenen
+Datenordner beschreiben und hat Grenzen für Speicher und Prozesse. Um den VPS selbst
+musst du dich kümmern:
+- Anmeldung mit SSH-Schlüssel einrichten, prüfen, ob sie klappt, und erst dann in
+  /etc/ssh/sshd_config "PasswordAuthentication no" setzen.
+- Updates automatisch einspielen:   apt install unattended-upgrades
+- Freigaben von Docker gehen an der Firewall "ufw" vorbei. Dieses Paket gibt nur
+  die Anschlüsse oben frei, der Tunnel-Anschluss 8080 ist von außen nicht erreichbar.
+- Alle ein bis zwei Monate die Bausteine erneuern, das bringt auch die
+  Sicherheitsupdates für .NET (Microsoft liefert sie bis November 2028):
+     docker compose build --pull && docker compose pull https ; docker compose up -d
+- Sicherung (Spieler, Lobbys, Ranglisten, Passwörter, Protokoll):
+     docker compose cp strikers:/data ./sicherung
+  Den Ordner wie ein Passwort behandeln.
+
+Wer ist da?                      docker compose logs -f
+Anhalten                         docker compose down
+Neue Version                     den Ordner "programm" austauschen, dann Schritt 4
+Die Daten liegen im Docker-Volume "spieler" und bleiben dabei erhalten. Nur
+"docker compose down -v" löscht sie.
+
+GUT ZU WISSEN
+- Eine feste Grenze für die Plätze einer Lobby gibt es nicht. Wie viele Matches
+  gleichzeitig laufen, bestimmen Leitung und Leistung des VPS.
+- Zum Mitspielen braucht niemand ein Passwort: Wer den Namen und den Mod hat,
+  kommt in den offenen Bereich, mit einem Code auch in dessen Lobby.
+- Das Spiel überträgt unverschlüsselt. Vom Spiel gehen keine Passwörter darüber, aber
+  Name des Miis, Spielernummer und Kennungen der Konsole.
+- Der Server hat Grenzen gegen Missbrauch, zum Beispiel höchstens 10 neue
+  Spieler am Tag von einem Anschluss. Gegen gezielte Überlastung hilft nur
+  der Schutz des Anbieters.

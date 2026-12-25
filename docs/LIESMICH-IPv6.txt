@@ -1,0 +1,54 @@
+﻿Strikers-Bruecke: mit der Wii zu einem Server mit IPv6
+======================================================
+(English below)
+
+Das Spiel kennt nur IPv4. Hat der Server nur IPv6, hilft dieses kleine Programm:
+Es läuft auf einem PC in deinem Heimnetz und übersetzt. Der Mod und das Spiel
+bleiben, wie sie sind.
+
+     Wii oder Dolphin  -- IPv4 -->  dieser PC  -- IPv6 -->  Server
+
+WER BRAUCHT ES?
+Nur wer auf einen Server will, der keine öffentliche IPv4-Adresse hat. Dann braucht
+es jeder Haushalt einmal, für beliebig viele Konsolen. Hat der Server auch IPv4,
+gibst du im Spiel einfach dessen Namen ein und brauchst das Programm nicht.
+Dein Internetanschluss muss IPv6 haben.
+
+SO GEHT ES
+1. Strikers-Bruecke.exe starten und den Namen oder die IPv6-Adresse des Servers
+   eingeben. Sie steht danach in Strikers-Bruecke.txt und lässt sich dort ändern.
+   Wenn Windows fragt, den Zugriff für private Netzwerke erlauben.
+2. Das Fenster zeigt die Adresse dieses PCs, zum Beispiel 192.168.178.20. Diese im
+   Spiel als ADRESSE eintragen, EIGENER SERVER wählen, Lobby-Code wie immer.
+   Dolphin auf demselben PC kann auch 127.0.0.1 nehmen.
+3. Das Fenster offen lassen, solange gespielt wird. Im Router muss dafür nichts
+   freigegeben werden.
+
+Das Programm darf nicht auf demselben PC laufen wie der Strikers Chargedup
+Server, beide brauchen dieselben Anschlüsse. Es nimmt nur Geräte aus dem eigenen Netz an und
+leitet nur zu diesem einen Server weiter.
+Auf einem Raspberry Pi oder anderem Linux:
+     sudo apt install mono-runtime libmono-system-core4.0-cil
+     sudo mono Strikers-Bruecke.exe NAME-DES-SERVERS
+
+ZU ZWEIT OHNE GEMIETETEN SERVER
+Einer startet Strikers-Chargedup-Server.exe auf seinem PC, der andere die
+Strikers-Bruecke.
+1. Der Gastgeber gibt in seinem Router für diesen PC die IPv6-Anschlüsse frei:
+     TCP  80, 28910, 29900, 29901, 29920
+     UDP  27900, 27901, 27910 bis 27949
+   Auch die Windows-Firewall muss Strikers-Chargedup-Server.exe erlauben.
+2. Sein Serverfenster zeigt unter "Ueber IPv6" eine lange Adresse. Diese schickt er
+   dem Freund. Sie kann sich ändern, also vor dem Spielen nachsehen.
+3. Der Freund gibt sie in der Strikers-Bruecke ein.
+4. Der Gastgeber selbst gibt im Spiel wie gewohnt die Adresse seines PCs ein.
+So geht es auch ohne eigene öffentliche IPv4-Adresse (zum Beispiel "DS-Lite").
+Freigaben und Server nach dem Spielen wieder ausschalten.
+
+
+ENGLISH
+The game only knows IPv4. If a server has only IPv6, run Strikers-Bruecke.exe on a PC
+in your home network and enter the name or IPv6 address of the server. The window then
+shows the address of this PC: enter that one in the game (own server). Leave the window
+open while you play. One PC is enough for all consoles at home. Not needed if the
+server has an IPv4 address. Do not run it on the same PC as the server.
