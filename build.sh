@@ -2,7 +2,7 @@
 # Builds both packages into "out" with the official .NET 10 SDK image. Needs only Docker:   sh build.sh
 #   out/Strikers-Chargedup-Server-VERSION-Docker     for a rented server, start it there with "docker compose up -d --build"
 #   out/Strikers-Chargedup-Server-VERSION-Windows    one exe for Windows, nothing to install
-set -e; cd "$(dirname "$0")"; V=1.0.0; N=out/Strikers-Chargedup-Server-$V
+set -e; cd "$(dirname "$0")"; V=1.0.1; N=out/Strikers-Chargedup-Server-$V
 rm -rf out; mkdir -p out "$N-Docker" "$N-Windows/IPv6"
 docker run --rm -v "$PWD:/repo:ro" -v "$PWD/out:/out" -e DOTNET_CLI_TELEMETRY_OPTOUT=1 -e DOTNET_NOLOGO=1 mcr.microsoft.com/dotnet/sdk:10.0 sh -c '
   set -e; mkdir /b; cp -r /repo/src /repo/Strikers-Server.csproj /b/; cd /b

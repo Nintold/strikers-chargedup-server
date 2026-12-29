@@ -1,4 +1,4 @@
-﻿Strikers Chargedup Server 1.0.0 auf einem VPS (Docker)
+﻿Strikers Chargedup Server 1.0.1 auf einem VPS (Docker)
 ======================================================
 Passt zum Mod Strikers Chargedup 1.0.0. Wie Lobbys, Turniere
 und Cheat-Schutz gehen, steht in LIESMICH-Bedienung.txt.

@@ -1,4 +1,4 @@
-﻿Strikers Chargedup Server 1.0.0
+﻿Strikers Chargedup Server 1.0.1
 Eigener Server für Mario Strikers Charged Football mit dem Mod Strikers Chargedup 1.0.0
 ================================================================================
 
@@ -37,7 +37,7 @@ SO GEHT ES IM EIGENEN NETZ
    selbst alle, die gerade in derselben Lobby sind. Spielercodes braucht hier
    niemand.
 
-Server und Mod gehören zusammen: Dieser Server 1.0.0 passt zum Mod 1.0.0. Andere
+Server und Mod gehören zusammen: Dieser Server 1.0.1 passt zum Mod 1.0.0. Andere
 Versionen weist er ab, solange der Cheat-Schutz auf "Streng" steht (siehe unten).
 
 

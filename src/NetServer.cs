@@ -268,7 +268,7 @@ static partial class NetServer
                     if (f == "" && fl == "" || (opt & 2) != 0) { o.AddRange(from.Address.GetAddressBytes()); o.Add(0x19); o.Add(0x64); Log("search", "own address"); }
                     else
                     {
-                        if (fields.Length > 40 || !IsOnline(from.Address)) return; o.AddRange(far && (f.Contains("dwc_pid !=") || !fl.Contains("GT")) ? new byte[] { 127, 0, 0, 9 } : from.Address.GetAddressBytes()); o.AddRange(new byte[] { (byte)(from.Port >> 8), (byte)from.Port, (byte)fields.Length, 0 }); foreach (string x in fields) { o.AddRange(L1.GetBytes(x)); o.Add(0); o.Add(0); }
+                        if (fields.Length > 40 || !IsOnline(from.Address)) return; o.AddRange(new byte[] { 127, 0, 0, 9 }); /* the "own address" of the asking game, made up: if it were the one of the host too (two consoles behind one router), they would play directly and not through here: no goals, no victory */ o.AddRange(new byte[] { (byte)(from.Port >> 8), (byte)from.Port, (byte)fields.Length, 0 }); foreach (string x in fields) { o.AddRange(L1.GetBytes(x)); o.Add(0); o.Add(0); }
                         Host[] all; lock (hosts) all = hosts.Values.Where(x => (DateTime.Now - x.last).TotalSeconds < 60 && x.v.ContainsKey("gamename")).ToArray(); int hit = 0;
                         foreach (var h in all) if (Fits(h.v, f) && SameLobby(f, h.v, from.Address))
                             {

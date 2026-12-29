@@ -6,7 +6,7 @@ Your own online server for **Mario Strikers Charged Football** (Wii) with the mo
 
 ![Tournament bracket with a running match on the web page](images/tournament.png)
 
-Server and mod belong together: server 1.0.0 fits mod 1.0.0. Nothing of the game is in this repository.
+Server and mod belong together: server 1.0.1 fits mod 1.0.0. Nothing of the game is in this repository.
 
 ## What it does
 

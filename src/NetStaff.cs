@@ -35,7 +35,7 @@ static partial class NetServer
 
     // ---- moderators. Of their passwords only a check sum is kept
     class Mod { public int id; public string name = "", salt = "", hash = ""; public DateTime at, last; }
-    static readonly List<Mod> mods = new List<Mod>(); static int modIds; const string Brand = "Strikers Chargedup", Release = "1.0.0"; static string site = Brand, foot = "";   // under lk
+    static readonly List<Mod> mods = new List<Mod>(); static int modIds; const string Brand = "Strikers Chargedup", Release = "1.0.1"; static string site = Brand, foot = "";   // under lk
     static string Hash(string salt, string p) { using (var h = SHA256.Create()) return BitConverter.ToString(h.ComputeHash(Encoding.UTF8.GetBytes("strikers moderator " + salt + " " + p))).Replace("-", ""); }
     static string Renew(Mod m) { string p = NewPassword(); m.salt = Secret(); m.hash = Hash(m.salt, p); m.last = default(DateTime); dirty = true; return p; }
     class Session { public string form, name = "Admin", flash = ""; public int mod = -1; public DateTime until; public bool Master { get { return mod < 0; } } }
